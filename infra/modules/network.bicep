@@ -65,7 +65,6 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           sourcePortRange: '*'
           destinationPortRange: '443'
           sourceAddressPrefix: 'Internet'
-          destinationAddressPrefix: '*'
           destinationApplicationSecurityGroups: [
             { id: asgWeb.id }
           ]
@@ -84,7 +83,6 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           sourcePortRange: '*'
           destinationPortRange: '80'
           sourceAddressPrefix: 'Internet'
-          destinationAddressPrefix: '*'
           destinationApplicationSecurityGroups: [
             { id: asgWeb.id }
           ]
@@ -108,8 +106,6 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           destinationApplicationSecurityGroups: [
             { id: asgApp.id }
           ]
-          sourceAddressPrefix: null
-          destinationAddressPrefix: null
           description: 'Allow web servers to reach app servers on HTTPS'
         }
       }
@@ -130,8 +126,6 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           destinationApplicationSecurityGroups: [
             { id: asgDb.id }
           ]
-          sourceAddressPrefix: null
-          destinationAddressPrefix: null
           description: 'Allow app servers to reach database on SQL port'
         }
       }
@@ -186,8 +180,6 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           destinationApplicationSecurityGroups: [
             { id: asgApp.id }
           ]
-          sourceAddressPrefix: null
-          destinationAddressPrefix: null
           description: 'Allow web to app outbound'
         }
       }
@@ -208,8 +200,6 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
           destinationApplicationSecurityGroups: [
             { id: asgDb.id }
           ]
-          sourceAddressPrefix: null
-          destinationAddressPrefix: null
           description: 'Allow app to db outbound'
         }
       }
