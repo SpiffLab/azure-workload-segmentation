@@ -1,0 +1,30 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Azure deployment artifacts
+*.azuredeploy.json
+azuredeploy.parameters.*.json
+
+# Secrets — never commit
+*.pem
+*.key
+*.pfx
+*.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Terraform (if added later)
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+infra/main.json
